@@ -1,0 +1,15 @@
+C:\Users\Masha\Desktop\проекты\Library2\bin\Debug\Library2.exe.config
+C:\Users\Masha\Desktop\проекты\Library2\bin\Debug\Library2.exe
+C:\Users\Masha\Desktop\проекты\Library2\bin\Debug\Library2.pdb
+C:\Users\Masha\Desktop\проекты\Library2\obj\Debug\Library2.csproj.AssemblyReference.cache
+C:\Users\Masha\Desktop\проекты\Library2\obj\Debug\MainWindow.g.cs
+C:\Users\Masha\Desktop\проекты\Library2\obj\Debug\App.g.cs
+C:\Users\Masha\Desktop\проекты\Library2\obj\Debug\Library2_MarkupCompile.cache
+C:\Users\Masha\Desktop\проекты\Library2\obj\Debug\Library2_MarkupCompile.lref
+C:\Users\Masha\Desktop\проекты\Library2\obj\Debug\MainWindow.baml
+C:\Users\Masha\Desktop\проекты\Library2\obj\Debug\Library2.g.resources
+C:\Users\Masha\Desktop\проекты\Library2\obj\Debug\Library2.Properties.Resources.resources
+C:\Users\Masha\Desktop\проекты\Library2\obj\Debug\Library2.csproj.GenerateResource.cache
+C:\Users\Masha\Desktop\проекты\Library2\obj\Debug\Library2.csproj.CoreCompileInputs.cache
+C:\Users\Masha\Desktop\проекты\Library2\obj\Debug\Library2.exe
+C:\Users\Masha\Desktop\проекты\Library2\obj\Debug\Library2.pdb

@@ -1,0 +1,183 @@
+﻿<Window x:Class="LibraryApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:LibraryApp"
+        xmlns:system="clr-namespace:System;assembly=mscorlib"
+        mc:Ignorable="d"
+        Title="Библиотека: учёт фонда и выдачи" Height="750" Width="1200" WindowStartupLocation="CenterScreen"
+        FontFamily="Segoe UI" FontSize="13">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <TextBlock Text="📚 СИСТЕМА УЧЁТА БИБЛИОТЕЧНОГО ФОНДА И ВЫДАЧИ" 
+                   FontSize="18" FontWeight="Bold" Foreground="#2c3e50" 
+                   HorizontalAlignment="Center" Margin="5"/>
+
+        <TabControl Grid.Row="1" Margin="0,10,0,0">
+            <!-- Вкладка Книги -->
+            <TabItem Header="📖 Книги" Background="#ecf0f1">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="2*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Панель управления книгами -->
+                    <StackPanel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal" Margin="0,0,0,10">
+                        <TextBox x:Name="TxtBookTitle" Width="200" Margin="5" ToolTip="Название книги"/>
+                        <TextBox x:Name="TxtBookAuthor" Width="150" Margin="5" ToolTip="Автор"/>
+                        <TextBox x:Name="TxtBookYear" Width="80" Margin="5" ToolTip="Год издания"/>
+                        <TextBox x:Name="TxtBookISBN" Width="120" Margin="5" ToolTip="ISBN"/>
+                        <Button x:Name="BtnAddBook" Content="➕ Добавить" Padding="10,5" Margin="5" Click="BtnAddBook_Click" Background="#3498db" Foreground="White"/>
+                        <Button x:Name="BtnDeleteBook" Content="❌ Удалить" Padding="10,5" Margin="5" Click="BtnDeleteBook_Click" Background="#e74c3c" Foreground="White"/>
+                    </StackPanel>
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Название, Автор, Год, ISBN" Foreground="Gray" Margin="10,40,0,0" FontSize="11"/>
+
+                    <!-- Список книг -->
+                    <ListBox x:Name="ListBooks" Grid.Row="1" Grid.Column="0" Margin="5" DisplayMemberPath="Display" SelectedIndex="0">
+                        <ListBox.ItemContainerStyle>
+                            <Style TargetType="ListBoxItem">
+                                <Setter Property="IsSelected" Value="{Binding IsSelected}"/>
+                            </Style>
+                        </ListBox.ItemContainerStyle>
+                    </ListBox>
+
+                    <!-- Статистика -->
+                    <StackPanel Grid.Row="1" Grid.Column="1" Margin="15,5">
+                        <TextBlock Text="Статистика фонда" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+                        <TextBlock x:Name="TxtBookStats" Text="Всего книг: 0&#xA;Доступно: 0&#xA;Выдано: 0" FontSize="14" LineHeight="20"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <!-- Вкладка Читатели -->
+            <TabItem Header="👤 Читатели" Background="#ecf0f1">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="2*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal" Margin="0,0,0,10">
+                        <TextBox x:Name="TxtReaderName" Width="200" Margin="5" ToolTip="ФИО читателя"/>
+                        <TextBox x:Name="TxtReaderEmail" Width="200" Margin="5" ToolTip="Email"/>
+                        <TextBox x:Name="TxtReaderPhone" Width="150" Margin="5" ToolTip="Телефон"/>
+                        <Button x:Name="BtnAddReader" Content="➕ Добавить" Padding="10,5" Margin="5" Click="BtnAddReader_Click" Background="#3498db" Foreground="White"/>
+                        <Button x:Name="BtnDeleteReader" Content="❌ Удалить" Padding="10,5" Margin="5" Click="BtnDeleteReader_Click" Background="#e74c3c" Foreground="White"/>
+                    </StackPanel>
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="ФИО, Email, Телефон" Foreground="Gray" Margin="10,40,0,0" FontSize="11"/>
+
+                    <ListBox x:Name="ListReaders" Grid.Row="1" Grid.Column="0" Margin="5" DisplayMemberPath="Display" SelectedIndex="0"/>
+
+                    <StackPanel Grid.Row="1" Grid.Column="1" Margin="15,5">
+                        <TextBlock Text="Статистика читателей" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+                        <TextBlock x:Name="TxtReaderStats" Text="Всего читателей: 0&#xA;Активных выдач: 0" FontSize="14" LineHeight="20"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <!-- Вкладка Выдачи/Возвраты -->
+            <TabItem Header="🔄 Выдачи и возвраты" Background="#ecf0f1">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Выдача книги -->
+                    <GroupBox Header="Выдать книгу" Margin="5" Padding="5">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <ComboBox x:Name="CmbIssueBook" Width="200" Margin="5"/>
+                                <ComboBox x:Name="CmbIssueReader" Width="200" Margin="5"/>
+                                <DatePicker x:Name="DateIssue" Width="150" Margin="5" SelectedDate="{x:Static system:DateTime.Now}"/>
+                                <Button x:Name="BtnIssueBook" Content="✅ Выдать" Padding="10,5" Margin="5" Click="BtnIssueBook_Click" Background="#2ecc71" Foreground="White"/>
+                            </StackPanel>
+                            <TextBlock Text="Выберите книгу и читателя для выдачи" Foreground="Gray" Margin="10,0,0,0" FontSize="11"/>
+                        </StackPanel>
+                    </GroupBox>
+
+                    <!-- Возврат книги -->
+                    <GroupBox Header="Вернуть книгу" Grid.Row="1" Margin="5" Padding="5">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <ComboBox x:Name="CmbReturnIssue" Width="400" Margin="5"/>
+                                <DatePicker x:Name="DateReturn" Width="150" Margin="5" SelectedDate="{x:Static system:DateTime.Now}"/>
+                                <Button x:Name="BtnReturnBook" Content="↩️ Вернуть" Padding="10,5" Margin="5" Click="BtnReturnBook_Click" Background="#f39c12" Foreground="White"/>
+                            </StackPanel>
+                            <TextBlock Text="Выберите выдачу для возврата" Foreground="Gray" Margin="10,0,0,0" FontSize="11"/>
+                        </StackPanel>
+                    </GroupBox>
+
+                    <!-- Список текущих выдач -->
+                    <GroupBox Header="Текущие выдачи" Grid.Row="2" Margin="5" Padding="5">
+                        <ListBox x:Name="ListIssues" DisplayMemberPath="Display" Height="200"/>
+                    </GroupBox>
+                </Grid>
+            </TabItem>
+
+            <!-- Вкладка Штрафы -->
+            <TabItem Header="💰 Штрафы" Background="#ecf0f1">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <ComboBox x:Name="CmbFineIssue" Width="400" Margin="5"/>
+                            <TextBox x:Name="TxtFineAmount" Width="100" Margin="5" ToolTip="Сумма штрафа"/>
+                            <Button x:Name="BtnAddFine" Content="➕ Начислить штраф" Padding="10,5" Margin="5" Click="BtnAddFine_Click" Background="#e67e22" Foreground="White"/>
+                        </StackPanel>
+                        <TextBlock Text="Выберите завершенную выдачу и укажите сумму" Foreground="Gray" Margin="10,0,0,5" FontSize="11"/>
+                    </StackPanel>
+
+                    <ListBox x:Name="ListFines" Grid.Row="1" DisplayMemberPath="Display" Margin="5"/>
+                </Grid>
+            </TabItem>
+
+            <!-- Вкладка Инвентаризация -->
+            <TabItem Header="📋 Инвентаризация" Background="#ecf0f1">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <Button x:Name="BtnStartInventory" Content="🔍 Начать инвентаризацию" Padding="15,8" Margin="5" Click="BtnStartInventory_Click" Background="#9b59b6" Foreground="White"/>
+                        <Button x:Name="BtnFixInventory" Content="✅ Зафиксировать расхождения" Padding="15,8" Margin="5" Click="BtnFixInventory_Click" Background="#34495e" Foreground="White" IsEnabled="False"/>
+                    </StackPanel>
+
+                    <DataGrid x:Name="GridInventory" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="False" Margin="5" CanUserAddRows="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                            <DataGridTextColumn Header="Название" Binding="{Binding Title}" Width="200"/>
+                            <DataGridTextColumn Header="Автор" Binding="{Binding Author}" Width="150"/>
+                            <DataGridCheckBoxColumn Header="В наличии (учёт)" Binding="{Binding InStockExpected}" Width="100" IsReadOnly="True"/>
+                            <DataGridCheckBoxColumn Header="На месте (факт)" Binding="{Binding InStockActual}" Width="100"/>
+                            <DataGridTextColumn Header="Расхождение" Binding="{Binding Discrepancy}" Width="150" IsReadOnly="True"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>
